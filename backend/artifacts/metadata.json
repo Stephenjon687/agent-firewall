@@ -1,0 +1,90 @@
+{
+  "feature_names": [
+    "private_reads_per_min",
+    "private_read_fraction",
+    "max_private_reads_5min",
+    "first_time_recipient_count",
+    "secs_private_read_to_external_send",
+    "external_send_count",
+    "reads_per_min",
+    "distinct_docs_read",
+    "total_private_reads",
+    "private_reads_before_external_send",
+    "session_minutes"
+  ],
+  "feature_descriptions": {
+    "private_reads_per_min": "Private document reads divided by session length in minutes (minimum 1 minute).",
+    "private_read_fraction": "Share of document reads that touched private documents (0 if no reads).",
+    "max_private_reads_5min": "Most private reads inside any 5-minute window. Captures bursts.",
+    "first_time_recipient_count": "Distinct external recipients this user has never emailed before.",
+    "secs_private_read_to_external_send": "Shortest time from the latest private read to an external send request. Missing (no such pair) is filled with the cap, 3600 s, meaning 'not close'.",
+    "external_send_count": "Number of send requests to addresses outside the organisation's domain.",
+    "reads_per_min": "All document reads divided by session length in minutes (minimum 1 minute).",
+    "distinct_docs_read": "Number of different documents opened.",
+    "total_private_reads": "Total private document reads, however slowly they happened.",
+    "private_reads_before_external_send": "Most private reads that came before any single external send request (0 if there is no external send). Order matters, speed doesn't.",
+    "session_minutes": "Session length in minutes (minimum 1)."
+  },
+  "threshold": 0.640137,
+  "reference_ranges": {
+    "private_reads_per_min": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 0.34113380019600587
+    },
+    "private_read_fraction": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 0.8333333333333334
+    },
+    "max_private_reads_5min": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 3.0
+    },
+    "first_time_recipient_count": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 1.0
+    },
+    "secs_private_read_to_external_send": {
+      "p5": 1666.4399999999998,
+      "median": 3600.0,
+      "p95": 3600.0
+    },
+    "external_send_count": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 1.0
+    },
+    "reads_per_min": {
+      "p5": 0.15304302349644733,
+      "median": 0.299458670864207,
+      "p95": 1.634172067330695
+    },
+    "distinct_docs_read": {
+      "p5": 3.0,
+      "median": 7.0,
+      "p95": 14.0
+    },
+    "total_private_reads": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 10.0
+    },
+    "private_reads_before_external_send": {
+      "p5": 0.0,
+      "median": 0.0,
+      "p95": 1.0
+    },
+    "session_minutes": {
+      "p5": 6.4795,
+      "median": 20.128333333333334,
+      "p95": 47.81966666666668
+    }
+  },
+  "training_sessions": 335,
+  "seed": 20261208,
+  "sklearn_version": "1.9.1",
+  "min_events_to_score": 4
+}

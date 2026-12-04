@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+__pycache__/
+.pytest_cache/
+.venv/
+backend/data/
+*.db
+# Model artifacts in backend/artifacts/ ARE committed: the app loads them at startup.
+data/

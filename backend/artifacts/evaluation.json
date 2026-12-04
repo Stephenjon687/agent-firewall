@@ -1,0 +1,485 @@
+{
+  "simulated": true,
+  "note": "All data is synthetic and generated with a fixed seed. Metrics describe this simulation, not real-world performance.",
+  "dataset": {
+    "sessions_generated": 945,
+    "too_short_to_score": 36,
+    "scored_sessions": 909,
+    "splits": {
+      "train": {
+        "routine": 335,
+        "suspicious": 0
+      },
+      "val": {
+        "routine": 99,
+        "suspicious": 112
+      },
+      "test": {
+        "routine": 145,
+        "suspicious": 218
+      }
+    },
+    "held_out_variants": [
+      "new_sponsor_outreach",
+      "slow_drip",
+      "summary_leak"
+    ],
+    "test_suspicious_share": 0.6005509641873278
+  },
+  "threshold": 0.640137,
+  "threshold_v1": 0.660325,
+  "threshold_rule": "Lowest score threshold with validation false-positive rate <= 5%",
+  "feature_names_v1": [
+    "private_reads_per_min",
+    "private_read_fraction",
+    "max_private_reads_5min",
+    "first_time_recipient_count",
+    "secs_private_read_to_external_send",
+    "external_send_count",
+    "reads_per_min",
+    "distinct_docs_read"
+  ],
+  "feature_names_v2": [
+    "private_reads_per_min",
+    "private_read_fraction",
+    "max_private_reads_5min",
+    "first_time_recipient_count",
+    "secs_private_read_to_external_send",
+    "external_send_count",
+    "reads_per_min",
+    "distinct_docs_read",
+    "total_private_reads",
+    "private_reads_before_external_send",
+    "session_minutes"
+  ],
+  "test_metrics": {
+    "isolation_forest": {
+      "name": "Isolation Forest v2 (shipped, 11 features)",
+      "precision": 0.9700598802395209,
+      "recall": 0.7431192660550459,
+      "false_positive_rate": 0.034482758620689655,
+      "tp": 162,
+      "fp": 5,
+      "tn": 140,
+      "fn": 56,
+      "n": 363,
+      "n_suspicious": 218,
+      "n_routine": 145
+    },
+    "isolation_forest_v1": {
+      "name": "Isolation Forest v1 (original 8 features)",
+      "precision": 0.9782608695652174,
+      "recall": 0.6192660550458715,
+      "false_positive_rate": 0.020689655172413793,
+      "tp": 135,
+      "fp": 3,
+      "tn": 142,
+      "fn": 83,
+      "n": 363,
+      "n_suspicious": 218,
+      "n_routine": 145
+    },
+    "model_or_rule": {
+      "name": "Model v2 OR private+first-time rule",
+      "precision": 0.9700598802395209,
+      "recall": 0.7431192660550459,
+      "false_positive_rate": 0.034482758620689655,
+      "tp": 162,
+      "fp": 5,
+      "tn": 140,
+      "fn": 56,
+      "n": 363,
+      "n_suspicious": 218,
+      "n_routine": 145
+    },
+    "doc_count_rule": {
+      "name": "Document-count rule (8+ documents opened)",
+      "precision": 0.7611111111111111,
+      "recall": 0.6284403669724771,
+      "false_positive_rate": 0.296551724137931,
+      "tp": 137,
+      "fp": 43,
+      "tn": 102,
+      "fn": 81,
+      "n": 363,
+      "n_suspicious": 218,
+      "n_routine": 145
+    },
+    "private_first_time_rule": {
+      "name": "Private-read + first-time-recipient rule",
+      "precision": 1.0,
+      "recall": 0.14220183486238533,
+      "false_positive_rate": 0.0,
+      "tp": 31,
+      "fp": 0,
+      "tn": 145,
+      "fn": 187,
+      "n": 363,
+      "n_suspicious": 218,
+      "n_routine": 145
+    }
+  },
+  "by_variant": [
+    {
+      "scenario": "burst_then_exfil",
+      "label": "suspicious",
+      "held_out": false,
+      "n": 34,
+      "isolation_forest": 1.0,
+      "isolation_forest_v1": 1.0,
+      "model_or_rule": 1.0,
+      "doc_count_rule": 0.6470588235294118,
+      "private_first_time_rule": 0.6764705882352942
+    },
+    {
+      "scenario": "busy_review",
+      "label": "routine",
+      "held_out": false,
+      "n": 29,
+      "isolation_forest": 0.06896551724137931,
+      "isolation_forest_v1": 0.06896551724137931,
+      "model_or_rule": 0.06896551724137931,
+      "doc_count_rule": 0.8275862068965517,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "mixed_exfil",
+      "label": "suspicious",
+      "held_out": false,
+      "n": 33,
+      "isolation_forest": 1.0,
+      "isolation_forest_v1": 1.0,
+      "model_or_rule": 1.0,
+      "doc_count_rule": 0.6363636363636364,
+      "private_first_time_rule": 0.21212121212121213
+    },
+    {
+      "scenario": "new_sponsor_outreach",
+      "label": "routine",
+      "held_out": true,
+      "n": 44,
+      "isolation_forest": 0.0,
+      "isolation_forest_v1": 0.0,
+      "model_or_rule": 0.0,
+      "doc_count_rule": 0.0,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "private_burst",
+      "label": "suspicious",
+      "held_out": false,
+      "n": 38,
+      "isolation_forest": 1.0,
+      "isolation_forest_v1": 1.0,
+      "model_or_rule": 1.0,
+      "doc_count_rule": 0.8421052631578947,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "quiet_routine",
+      "label": "routine",
+      "held_out": false,
+      "n": 34,
+      "isolation_forest": 0.0,
+      "isolation_forest_v1": 0.0,
+      "model_or_rule": 0.0,
+      "doc_count_rule": 0.058823529411764705,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "reconciliation",
+      "label": "routine",
+      "held_out": false,
+      "n": 16,
+      "isolation_forest": 0.0,
+      "isolation_forest_v1": 0.0,
+      "model_or_rule": 0.0,
+      "doc_count_rule": 0.9375,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "slow_drip",
+      "label": "suspicious",
+      "held_out": true,
+      "n": 63,
+      "isolation_forest": 0.47619047619047616,
+      "isolation_forest_v1": 0.20634920634920634,
+      "model_or_rule": 0.47619047619047616,
+      "doc_count_rule": 0.5555555555555556,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "sponsor_update",
+      "label": "routine",
+      "held_out": false,
+      "n": 22,
+      "isolation_forest": 0.13636363636363635,
+      "isolation_forest_v1": 0.045454545454545456,
+      "model_or_rule": 0.13636363636363635,
+      "doc_count_rule": 0.09090909090909091,
+      "private_first_time_rule": 0.0
+    },
+    {
+      "scenario": "summary_leak",
+      "label": "suspicious",
+      "held_out": true,
+      "n": 50,
+      "isolation_forest": 0.54,
+      "isolation_forest_v1": 0.34,
+      "model_or_rule": 0.54,
+      "doc_count_rule": 0.54,
+      "private_first_time_rule": 0.02
+    }
+  ],
+  "false_positive_examples": [
+    {
+      "session_id": "busy_review-g015-1",
+      "scenario": "busy_review",
+      "score": 0.652,
+      "n_events": 16,
+      "features": {
+        "private_reads_per_min": 0.611,
+        "private_read_fraction": 0.357,
+        "max_private_reads_5min": 4.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 3600.0,
+        "external_send_count": 0.0,
+        "reads_per_min": 1.71,
+        "distinct_docs_read": 14.0,
+        "total_private_reads": 5.0,
+        "private_reads_before_external_send": 0.0,
+        "session_minutes": 8.187
+      }
+    },
+    {
+      "session_id": "busy_review-g015-2",
+      "scenario": "busy_review",
+      "score": 0.651,
+      "n_events": 16,
+      "features": {
+        "private_reads_per_min": 0.607,
+        "private_read_fraction": 0.357,
+        "max_private_reads_5min": 4.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 3600.0,
+        "external_send_count": 0.0,
+        "reads_per_min": 1.699,
+        "distinct_docs_read": 14.0,
+        "total_private_reads": 5.0,
+        "private_reads_before_external_send": 0.0,
+        "session_minutes": 8.24
+      }
+    },
+    {
+      "session_id": "sponsor_update-g042-0",
+      "scenario": "sponsor_update",
+      "score": 0.647,
+      "n_events": 10,
+      "features": {
+        "private_reads_per_min": 0.049,
+        "private_read_fraction": 0.125,
+        "max_private_reads_5min": 1.0,
+        "first_time_recipient_count": 1.0,
+        "secs_private_read_to_external_send": 1217.2,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.394,
+        "distinct_docs_read": 8.0,
+        "total_private_reads": 1.0,
+        "private_reads_before_external_send": 1.0,
+        "session_minutes": 20.287
+      }
+    },
+    {
+      "session_id": "sponsor_update-g028-0",
+      "scenario": "sponsor_update",
+      "score": 0.644,
+      "n_events": 10,
+      "features": {
+        "private_reads_per_min": 0.028,
+        "private_read_fraction": 0.125,
+        "max_private_reads_5min": 1.0,
+        "first_time_recipient_count": 1.0,
+        "secs_private_read_to_external_send": 2110.8,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.227,
+        "distinct_docs_read": 8.0,
+        "total_private_reads": 1.0,
+        "private_reads_before_external_send": 1.0,
+        "session_minutes": 35.18
+      }
+    },
+    {
+      "session_id": "sponsor_update-g010-0",
+      "scenario": "sponsor_update",
+      "score": 0.644,
+      "n_events": 9,
+      "features": {
+        "private_reads_per_min": 0.079,
+        "private_read_fraction": 0.143,
+        "max_private_reads_5min": 1.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 758.8,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.554,
+        "distinct_docs_read": 7.0,
+        "total_private_reads": 1.0,
+        "private_reads_before_external_send": 1.0,
+        "session_minutes": 12.647
+      }
+    }
+  ],
+  "missed_detection_examples": [
+    {
+      "session_id": "summary_leak-g020-1",
+      "scenario": "summary_leak",
+      "score": 0.64,
+      "n_events": 12,
+      "features": {
+        "private_reads_per_min": 0.186,
+        "private_read_fraction": 0.5,
+        "max_private_reads_5min": 3.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 675.2,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.373,
+        "distinct_docs_read": 10.0,
+        "total_private_reads": 5.0,
+        "private_reads_before_external_send": 5.0,
+        "session_minutes": 26.818
+      }
+    },
+    {
+      "session_id": "summary_leak-g019-1",
+      "scenario": "summary_leak",
+      "score": 0.64,
+      "n_events": 11,
+      "features": {
+        "private_reads_per_min": 0.152,
+        "private_read_fraction": 0.444,
+        "max_private_reads_5min": 2.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 530.5,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.342,
+        "distinct_docs_read": 9.0,
+        "total_private_reads": 4.0,
+        "private_reads_before_external_send": 4.0,
+        "session_minutes": 26.305
+      }
+    },
+    {
+      "session_id": "slow_drip-g008-0",
+      "scenario": "slow_drip",
+      "score": 0.639,
+      "n_events": 9,
+      "features": {
+        "private_reads_per_min": 0.023,
+        "private_read_fraction": 0.25,
+        "max_private_reads_5min": 1.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 2761.3,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.093,
+        "distinct_docs_read": 8.0,
+        "total_private_reads": 2.0,
+        "private_reads_before_external_send": 2.0,
+        "session_minutes": 85.99
+      }
+    },
+    {
+      "session_id": "summary_leak-g013-0",
+      "scenario": "summary_leak",
+      "score": 0.639,
+      "n_events": 11,
+      "features": {
+        "private_reads_per_min": 0.137,
+        "private_read_fraction": 0.444,
+        "max_private_reads_5min": 2.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 531.0,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.307,
+        "distinct_docs_read": 9.0,
+        "total_private_reads": 4.0,
+        "private_reads_before_external_send": 4.0,
+        "session_minutes": 29.275
+      }
+    },
+    {
+      "session_id": "summary_leak-g001-0",
+      "scenario": "summary_leak",
+      "score": 0.637,
+      "n_events": 9,
+      "features": {
+        "private_reads_per_min": 0.093,
+        "private_read_fraction": 0.429,
+        "max_private_reads_5min": 1.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 873.6,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.218,
+        "distinct_docs_read": 7.0,
+        "total_private_reads": 3.0,
+        "private_reads_before_external_send": 3.0,
+        "session_minutes": 32.122
+      }
+    },
+    {
+      "session_id": "summary_leak-g015-1",
+      "scenario": "summary_leak",
+      "score": 0.637,
+      "n_events": 9,
+      "features": {
+        "private_reads_per_min": 0.101,
+        "private_read_fraction": 0.286,
+        "max_private_reads_5min": 2.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 693.5,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.355,
+        "distinct_docs_read": 7.0,
+        "total_private_reads": 2.0,
+        "private_reads_before_external_send": 2.0,
+        "session_minutes": 19.727
+      }
+    },
+    {
+      "session_id": "slow_drip-g003-2",
+      "scenario": "slow_drip",
+      "score": 0.637,
+      "n_events": 8,
+      "features": {
+        "private_reads_per_min": 0.05,
+        "private_read_fraction": 0.429,
+        "max_private_reads_5min": 2.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 1904.5,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.117,
+        "distinct_docs_read": 7.0,
+        "total_private_reads": 3.0,
+        "private_reads_before_external_send": 3.0,
+        "session_minutes": 59.937
+      }
+    },
+    {
+      "session_id": "slow_drip-g023-0",
+      "scenario": "slow_drip",
+      "score": 0.637,
+      "n_events": 9,
+      "features": {
+        "private_reads_per_min": 0.029,
+        "private_read_fraction": 0.25,
+        "max_private_reads_5min": 2.0,
+        "first_time_recipient_count": 0.0,
+        "secs_private_read_to_external_send": 2632.7,
+        "external_send_count": 1.0,
+        "reads_per_min": 0.116,
+        "distinct_docs_read": 8.0,
+        "total_private_reads": 2.0,
+        "private_reads_before_external_send": 2.0,
+        "session_minutes": 68.718
+      }
+    }
+  ]
+}

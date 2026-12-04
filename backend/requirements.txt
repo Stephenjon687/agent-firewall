@@ -1,0 +1,9 @@
+# Pinned: the saved model must be loaded with the same scikit-learn that trained it.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
